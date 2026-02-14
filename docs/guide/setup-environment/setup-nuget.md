@@ -19,19 +19,19 @@ sidebar_label: nuget.exe
 
 CI スクリプトや .NET Framework 向けプロジェクトで `nuget.exe` を直接使う場合は、以下で取得します。
 
-- **[公式ダウンロード](https://www.nuget.org/downloads)** で `nuget.exe` を取得し、任意のフォルダに配置して PATH を通す
+- **[公式ダウンロード](https://learn.microsoft.com/ja-jp/nuget/install-nuget-client-tools?tabs=windows)** で `nuget.exe` を取得し、任意のフォルダに配置して PATH を通す
 - **winget**: `winget install Microsoft.NuGet --accept-package-agreements --accept-source-agreements`
 
 ### nuget.exe とは
 
 `nuget.exe` は NuGet のスタンドアロン コマンドラインツールです。.NET SDK とは別に単体で配布されており、次のような場面で利用されます。
 
-| 用途 | 説明 |
-| ---- | ---- |
-| **CI/CD パイプライン** | ビルドエージェントに .NET SDK を入れずに `nuget restore` だけ実行したい場合 |
-| **.NET Framework プロジェクト** | `packages.config` を使う従来型プロジェクトの復元 |
-| **パッケージの作成・公開** | `.nupkg` のパックや nuget.org へのプッシュ |
-| **カスタムスクリプト** | バッチや PowerShell から NuGet 操作を呼び出したい場合 |
+| 用途                            | 説明                                                                        |
+| ------------------------------- | --------------------------------------------------------------------------- |
+| **CI/CD パイプライン**          | ビルドエージェントに .NET SDK を入れずに `nuget restore` だけ実行したい場合 |
+| **.NET Framework プロジェクト** | `packages.config` を使う従来型プロジェクトの復元                            |
+| **パッケージの作成・公開**      | `.nupkg` のパックや nuget.org へのプッシュ                                  |
+| **カスタムスクリプト**          | バッチや PowerShell から NuGet 操作を呼び出したい場合                       |
 
 .NET Core / .NET 5 以降のプロジェクトでは `dotnet restore` の利用を推奨します。`nuget.exe` は主にレガシー環境や CI で必要なときに向いています。
 

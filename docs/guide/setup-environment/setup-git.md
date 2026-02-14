@@ -18,7 +18,7 @@ sidebar_label: Git のインストール・設定
 
 ## 1. Git のインストール
 
-1. [Git for Windows のダウンロードページ](https://git-scm.com/download/win) にアクセスする
+1. [Git for Windows のダウンロードページ](https://git-scm.com/install/windows) にアクセスする
 2. **64-bit Git for Windows Setup** をダウンロードする
 3. インストーラーを実行し、基本的には既定のまま **Next** で進める
 4. 次の項目は用途に応じて選択する
