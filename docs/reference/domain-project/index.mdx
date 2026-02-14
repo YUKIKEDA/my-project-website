@@ -1,0 +1,170 @@
+---
+title: プロジェクト ドメイン
+sidebar_position: 0
+sidebar_label: プロジェクト ドメイン
+---
+
+# プロジェクト ドメイン
+
+本ドキュメントは、プロジェクト ドメインの外部仕様・内部仕様・テスト方案をまとめたリファレンスです。
+
+---
+
+## 外部仕様
+
+### UI仕様/UIフロー
+
+**初期状態**
+
+アプリケーション起動時の画面構成です。
+
+![初期状態UI](img/ui_init.drawio.svg)
+
+| 要素               | 説明                                             |
+| ------------------ | ------------------------------------------------ |
+| **メニューバー**   | ファイル(F)、編集(E)、ヘルプ(H) のメインメニュー |
+| **サイドバー**     | ツリービュー形式のナビゲーション（左側 180px）   |
+| **メインエリア**   | コンテンツ表示領域                               |
+| **ステータスバー** | 下部の状態表示エリア                             |
+| **Open Console**   | コンソールパネルを開くボタン                     |
+
+同じ内容を CSV から表示する例（`CsvTable` 使用）:
+
+import CsvTable from "@site/src/components/CsvTable";
+import Zoom from "@site/src/components/Zoom";
+import uiElementsCsv from "./ui_elements.csv";
+import SequenceSvg from "./img/sequence.drawio.svg";
+
+<CsvTable data={uiElementsCsv} />
+
+---
+
+## 内部仕様
+
+### ハイレベルアーキテクチャ/モジュール構成/コンポーネント構成
+
+#### レイヤー構成
+
+```mermaid
+flowchart TB
+    subgraph UI["Presentation Layer"]
+        A[ビュー]
+        B[ViewModel/Controller]
+    end
+
+    subgraph Domain["Domain Layer"]
+        C[ドメインモデル]
+        D[ユースケース]
+    end
+
+    subgraph Infra["Infrastructure Layer"]
+        E[リポジトリ実装]
+        F[外部I/F]
+    end
+
+    A --> B
+    B --> D
+    D --> C
+    D --> E
+    E --> F
+```
+
+#### モジュール一覧
+
+| モジュール         | 責務                                      |
+| ------------------ | ----------------------------------------- |
+| **Presentation**   | UI の表示・入力受付・ユーザーイベント処理 |
+| **Application**    | ユースケースのオーケストレーション        |
+| **Domain**         | ビジネスルール・ドメインモデル            |
+| **Infrastructure** | 永続化・外部 API・ファイル I/O            |
+
+---
+
+### データフロー/シーケンス図
+
+#### データロードのシーケンス
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant V as View
+    participant VM as ViewModel
+    participant UC as UseCase
+    participant R as Repository
+
+    U->>V: ファイル選択/読み込みトリガー
+    V->>VM: LoadDataCommand
+    VM->>UC: LoadData(source)
+    UC->>R: GetData()
+    R-->>UC: RawData
+    UC->>UC: パース・検証
+    UC-->>VM: DomainData
+    VM-->>V: 状態更新通知
+    V->>V: UI反映
+```
+
+<Zoom>
+  <SequenceSvg
+    role="img"
+    aria-label="シーケンス図"
+    style={{ width: "100%", height: "auto" }}
+  />
+</Zoom>
+
+---
+
+### I/F仕様 (I/O仕様)
+
+#### 入力
+
+| 入力種別         | 形式                       | 備考                                 |
+| ---------------- | -------------------------- | ------------------------------------ |
+| ファイル読み込み | 対応フォーマット（要定義） | ドラッグ＆ドロップ、メニューから選択 |
+| ユーザー操作     | クリック、キー入力         | メニュー、ボタン、ショートカット     |
+
+#### 出力
+
+| 出力種別     | 形式                      | 備考                     |
+| ------------ | ------------------------- | ------------------------ |
+| 画面表示     | UI コンポーネント         | メインエリア、サイドバー |
+| エクスポート | ファイル出力（要定義）    | メニューから実行         |
+| ログ         | コンソール / ログファイル | Open Console で確認      |
+
+---
+
+## テスト方案
+
+| テスト種別     | 対象                           | 方針                               |
+| -------------- | ------------------------------ | ---------------------------------- |
+| **単体テスト** | ドメインロジック、ユースケース | ビジネスルールの検証。依存はモック |
+| **結合テスト** | リポジトリ、外部 I/F           | 実際の I/O を使用した動作確認      |
+| **E2E テスト** | UI フロー全体                  | 代表的なユースケースを自動化       |
+
+詳細は [テスト設計ガイドライン](/docs/guide/design-guideline/test-design) を参照。
+
+---
+
+## 関連
+
+- [コーディング設計ガイドライン](/docs/guide/design-guideline/coding-design)
+- [テスト設計ガイドライン](/docs/guide/design-guideline/test-design)
+
+---
+
+## 参考
+
+- （参考資料や外部リンクを記載）
+
+---
+
+## メモ
+
+- （開発中の気づき、TODO、補足を記載）
+
+---
+
+## 変更履歴
+
+| 日付           | 内容     |
+| -------------- | -------- |
+| （初版作成日） | 初版作成 |

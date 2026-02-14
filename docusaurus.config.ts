@@ -70,6 +70,8 @@ const config: Config = {
     ],
   ],
 
+  plugins: ['./plugins/csv-loader'],
+
   markdown: {
     mermaid: true,
   },

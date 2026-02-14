@@ -1,0 +1,32 @@
+.wrapper {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.th,
+.td {
+  border: 1px solid var(--ifm-table-border-color);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.th {
+  background: var(--ifm-table-head-background);
+  font-weight: 600;
+}
+
+.td {
+  background: var(--ifm-table-stripe-background);
+}
+
+.empty {
+  color: var(--ifm-color-emphasis-600);
+  font-style: italic;
+  margin: 1rem 0;
+}
