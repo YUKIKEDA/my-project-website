@@ -402,17 +402,207 @@ public class UserService { }
 
 ### XML ドキュメントコメント
 
-- 公開 API（public クラス・メソッド・プロパティなど）には XML ドキュメントコメントを付ける
-- `<summary>` は必須、パラメータや戻り値は必要に応じて記載する
+公開 API（public クラス・メソッド・プロパティなど）には XML ドキュメントコメントを付けます。[Microsoft の推奨タグ](https://learn.microsoft.com/ja-jp/dotnet/csharp/language-reference/xmldoc/recommended-tags) に従い、以下のルールで記載します。
+
+#### 基本ルール
+
+| ルール           | 説明                                                                 |
+| ---------------- | -------------------------------------------------------------------- |
+| summary は必須   | すべての公開型・メンバーに `<summary>` を付ける                      |
+| 文末の句点       | 各説明文は句点で終える                                               |
+| param の一致     | `<param>` は仮引数名と一致させる（コンパイラが検証する）             |
+| cref の検証      | `<see cref="..."/>` や `<exception cref="..."/>` の参照はコンパイラが検証する |
+
+#### タグ一覧
+
+| タグ            | 用途                                         | 記載する場面                         |
+| --------------- | -------------------------------------------- | ------------------------------------ |
+| summary         | 型またはメンバーの概要                       | すべての公開 API                     |
+| remarks         | 補足説明（概要で足りない場合）               | 必要に応じて                         |
+| param           | 仮引数の説明                                 | メソッドに仮引数がある場合           |
+| returns         | 戻り値の説明                                 | 戻り値があるメソッド                 |
+| value           | プロパティの値の説明                         | プロパティ                           |
+| exception       | 送出する例外と発生条件                       | 例外を送出する場合                   |
+| typeparam       | 型パラメータの説明                           | ジェネリックの型パラメータがある場合 |
+| example         | 使用例                                       | 挙動が分かりにくい場合               |
+| see             | 他メンバーへの参照                           | クロスリファレンス                   |
+| seealso         | 関連項目                                     | 「関連」セクション用                 |
+| paramref        | 仮引数への参照                               | 説明文中で仮引数名を参照する場合     |
+| typeparamref    | 型パラメータへの参照                         | 説明文中で型パラメータを参照する場合 |
+| inheritdoc      | 基底クラス・インターフェースから継承         | オーバーライドで挙動が変わらない場合 |
+
+#### summary（概要）
+
+- 1〜2 文で型またはメンバーの役割を説明する
+- 命令形・現在形で書く（「〜します」「〜を返します」など）
 
 ```csharp
 /// <summary>
 /// ユーザー ID でユーザーを取得します。
 /// </summary>
-/// <param name="id">ユーザー ID</param>
-/// <returns>見つかったユーザー、存在しない場合は null</returns>
 public User? GetById(int id) => _users.FirstOrDefault(u => u.Id == id);
+
+/// <summary>
+/// ユーザー管理サービス。CRUD 操作を提供します。
+/// </summary>
+public class UserService { }
 ```
+
+#### param（仮引数）
+
+- 仮引数ごとに `<param name="仮引数名">説明</param>` を記載する
+- 仮引数名は実際の仮引数と一致させる必要がある
+
+```csharp
+/// <summary>
+/// 指定した ID とオプションでユーザーを取得します。
+/// </summary>
+/// <param name="id">ユーザー ID。</param>
+/// <param name="includeDeleted">true の場合、削除済みユーザーも含めて検索する。デフォルトは false。</param>
+/// <returns>見つかったユーザー。存在しない場合は null。</returns>
+public User? GetById(int id, bool includeDeleted = false) => /* ... */;
+```
+
+#### returns（戻り値）
+
+- 戻り値の内容や意味を説明する
+- `void` や戻り値がないメソッドでは `<returns>` は不要
+
+```csharp
+/// <summary>
+/// 設定ファイルをパースして辞書で返します。
+/// </summary>
+/// <param name="path">設定ファイルのパス。</param>
+/// <returns>パース結果の辞書。キーは設定名、値は設定値。</returns>
+public IReadOnlyDictionary<string, string> ParseConfig(string path) => /* ... */;
+```
+
+#### value（プロパティ）
+
+- プロパティの値が何を表すかを説明する
+- get のみのプロパティでは `<value>` を使う。set もある場合は「取得・設定する値」のように書く
+
+```csharp
+/// <summary>
+/// ユーザー名を取得または設定します。
+/// </summary>
+/// <value>ユーザー名。null の場合は未設定。</value>
+public string? Name { get; set; }
+
+/// <summary>
+/// アイテムの数を取得します。
+/// </summary>
+/// <value>アイテムの数。0 以上。</value>
+public int Count => _items.Count;
+```
+
+#### exception（例外）
+
+- 送出する例外クラスと、その例外が発生する条件を書く
+- API の利用者が知るべき例外のみ記載する
+
+```csharp
+/// <summary>
+/// 利用可能な次のポートに接続します。
+/// </summary>
+/// <param name="minimum">1024 以上のポート番号。</param>
+/// <returns>割り当てられたポート番号。</returns>
+/// <exception cref="ArgumentException"><paramref name="minimum"/> が 1024 未満の場合。</exception>
+/// <exception cref="InvalidOperationException">利用可能なポートが見つからない場合。</exception>
+public int ConnectToNextPort(int minimum)
+{
+    if (minimum < 1024)
+        throw new ArgumentException("ポートは 1024 以上にしてください。", nameof(minimum));
+    // ...
+}
+```
+
+#### remarks（補足説明）
+
+- 概要で足りない補足を書く
+- 使用上の注意点や、関連する型の説明など
+
+```csharp
+/// <summary>
+/// ユーザーリポジトリ。永続化層へのアクセスを抽象化します。
+/// </summary>
+/// <remarks>
+/// このクラスはスレッドセーフではありません。マルチスレッドで利用する場合は呼び出し側でロックを取ってください。
+/// </remarks>
+public class UserRepository { }
+```
+
+#### typeparam（型パラメータ）
+
+- ジェネリックの型パラメータを説明する
+
+```csharp
+/// <summary>
+/// 指定したキーで値を取得します。
+/// </summary>
+/// <typeparam name="TKey">キーの型。</typeparam>
+/// <typeparam name="TValue">値の型。</typeparam>
+/// <param name="key">検索するキー。</param>
+/// <returns>見つかった値。存在しない場合は default。</returns>
+public TValue? GetOrDefault<TKey, TValue>(TKey key) => /* ... */;
+```
+
+#### example（使用例）
+
+- 使用例を示す場合は `<example>` 内に `<code>` を置く
+
+```csharp
+/// <summary>
+/// パスを正規化し、存在する場合はフルパスを返します。
+/// </summary>
+/// <param name="path">正規化するパス。</param>
+/// <returns>正規化されたフルパス。ファイルが存在しない場合は null。</returns>
+/// <example>
+/// <code>
+/// var fullPath = ResolvePath("~/config.json");
+/// if (fullPath is not null)
+///     Console.WriteLine(fullPath);
+/// </code>
+/// </example>
+public string? ResolvePath(string path) => /* ... */;
+```
+
+#### クロスリファレンス（see / paramref / typeparamref）
+
+- `<see cref="型またはメンバー"/>` で他メンバーを参照する
+- `<paramref name="仮引数名"/>` で仮引数名を参照する
+- `<typeparamref name="T"/>` で型パラメータを参照する
+
+```csharp
+/// <summary>
+/// <see cref="User"/> を ID で取得します。
+/// </summary>
+/// <param name="id">ユーザー ID。<paramref name="id"/> は 0 より大きい必要があります。</param>
+/// <seealso cref="GetAll"/>
+/// <seealso cref="Create"/>
+public User? GetById(int id) => /* ... */;
+```
+
+#### オーバーライドと inheritdoc
+
+- 基底クラスやインターフェースのメソッドをオーバーライドし、挙動が変わらない場合は `<inheritdoc/>` で継承する
+- 挙動が変わる場合は、変更点を summary に書く
+
+```csharp
+/// <inheritdoc/>
+public override string ToString() => $"{Name} ({Id})";
+
+/// <summary>
+/// 基底の処理に加え、ログ出力を行います。
+/// </summary>
+/// <inheritdoc/>
+public override void Save() => /* ... */;
+```
+
+#### 名前空間・アセンブリのドキュメント
+
+- 名前空間やアセンブリの説明は、`NamespaceDoc` や `AssemblyInfo` など専用の空クラスに付ける方法がある
+- プロジェクトのニーズに応じて検討する
 
 ---
 
