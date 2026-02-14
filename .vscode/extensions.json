@@ -1,0 +1,25 @@
+{
+  "recommendations": [
+    "ms-python.ruff",
+    "ms-python.python",
+    "ms-python.debugpy",
+    "ms-python.vscode-python-env-manager",
+    "ms-vscode.cmake-tools",
+    "ms-vscode.cpptools-extension-pack",
+    "njpwerner.autodocstring",
+    "ms-python.vscode-pylance",
+    "hediet.vscode-drawio",
+    "ms-vscode.cpptools-themes",
+    "ms-dotnettools.csharp",
+    "ms-dotnettools.csdevkit",
+    "GitHub.vscode-pull-request-github",
+    "GitHub.vscode-github-actions",
+    "eamodio.gitlens",
+    "oderwat.indent-rainbow",
+    "MS-CEINTL.vscode-language-pack-ja",
+    "yzhang.markdown-all-in-one",
+    "bierner.markdown-mermaid",
+    "ms-vscode.PowerShell",
+    "editorconfig.editorconfig"
+  ]
+}
