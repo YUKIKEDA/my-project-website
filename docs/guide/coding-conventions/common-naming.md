@@ -133,6 +133,8 @@ for (rowIndex = 0; rowIndex < rows; rowIndex++) {
 | 設定・更新 | `setName`, `updateStatus`, `save`      |
 | 判定       | `isValid`, `hasPermission`, `contains` |
 | 変換       | `toJson`, `toString`, `convert`        |
+| 計算       | `calculateTotal`, `computeHash`, `sum` |
+| 提供       | `provideConfig`, `supplyData`, `serve` |
 | 生成       | `createOrder`, `buildReport`, `make`   |
 | 削除       | `deleteUser`, `removeItem`             |
 
@@ -240,6 +242,46 @@ for (rowIndex = 0; rowIndex < rows; rowIndex++) {
 
 ---
 
+### 計算・算出系：Calculate / Compute / Evaluate / Sum / Count
+
+| 動詞        | ニュアンス                         | 典型的な用途                     | 例                              |
+| ----------- | ---------------------------------- | -------------------------------- | ------------------------------- |
+| **Calculate** | 計算する。数式・ロジックに基づく | 価格、税額、合計、差分など       | `calculateTotal`, `calculateTax` |
+| **Compute** | 算出する。やや技術的・数値処理     | アルゴリズム、統計、集計         | `computeHash`, `computeAverage` |
+| **Evaluate** | 評価する。式や条件を評価           | 式の評価、スコア算出、判定       | `evaluateExpression`, `evaluateScore` |
+| **Sum**     | 合計する。加算に特化               | 数値の合計、集計                 | `sumPrices`, `sumQuantities`    |
+| **Count**   | 数を数える。件数・個数を取得       | 件数取得、カウント               | `countItems`, `countUsers`      |
+
+**使い分けの目安**
+
+- ビジネスロジックの計算（価格、税など）→ `Calculate`
+- 技術的な算出（ハッシュ、統計など）→ `Compute`
+- 式・条件の評価 → `Evaluate`
+- 加算のみに特化 → `Sum`
+- 件数・個数の取得 → `Count`
+
+---
+
+### 提供・供給系：Provide / Supply / Offer / Serve / Expose
+
+| 動詞        | ニュアンス                         | 典型的な用途                     | 例                              |
+| ----------- | ---------------------------------- | -------------------------------- | ------------------------------- |
+| **Provide** | 提供する。必要なものを与える       | API、サービス、データの提供      | `provideConfig`, `provideAccess` |
+| **Supply**  | 供給する。不足を補う               | データ、リソースの供給           | `supplyData`, `supplyCredentials` |
+| **Offer**   | 提供する。選択肢として差し出す     | 機能、オプションの提供           | `offerDiscount`, `offerOptions` |
+| **Serve**   | 提供する。サーバ・サービスの役割   | API エンドポイント、リクエスト処理 | `serveRequest`, `serveStatic`   |
+| **Expose**  | 公開する。内部を外部に晒す         | API 公開、プロパティの露出       | `exposeApi`, `exposeMethod`     |
+
+**使い分けの目安**
+
+- 一般的な提供 → `Provide`
+- 不足分を補う供給 → `Supply`
+- オプション・選択肢として差し出す → `Offer`
+- サーバがリクエストを処理する → `Serve`
+- 内部実装を外部に公開する → `Expose`
+
+---
+
 ### 判定・検証系：Validate / Verify / Check / Is / Has / Contains
 
 | 動詞       | ニュアンス                         | 典型的な用途                     | 例                              |
@@ -305,6 +347,39 @@ for (rowIndex = 0; rowIndex < rows; rowIndex++) {
 
 ---
 
+### 比較・照合系：Compare / Match / Equals / Diff
+
+| 動詞       | ニュアンス                         | 典型的な用途                     | 例                              |
+| ---------- | ---------------------------------- | -------------------------------- | ------------------------------- |
+| **Compare** | 比較する。2 つ以上の差異を調べる  | 値の比較、差分検出               | `compareVersions`, `compareDates` |
+| **Match**  | 一致する。パターンや条件に合う     | 正規表現、パターンマッチング     | `matchPattern`, `matchRegex`     |
+| **Equals** | 等しいか判定する                   | 同値比較                         | `equals`, `isEqualTo`            |
+| **Diff**   | 差分を取る。違いを算出する         | テキスト差分、変更点の抽出       | `diffFiles`, `diffText`          |
+
+---
+
+### 結合・集約系：Merge / Combine / Aggregate / Join
+
+| 動詞        | ニュアンス                         | 典型的な用途                     | 例                              |
+| ----------- | ---------------------------------- | -------------------------------- | ------------------------------- |
+| **Merge**   | マージする。2 つを 1 つに統合      | ブランチ、リスト、データの統合   | `mergeBranches`, `mergeLists`   |
+| **Combine** | 結合する。複数を組み合わせる       | 文字列、データの結合             | `combineStrings`, `combineResults` |
+| **Aggregate** | 集約する。まとめて集計             | グループ化、集計処理             | `aggregateByDate`, `aggregateCount` |
+| **Join**    | 結合する。テーブル・コレクションの結合 | DB の JOIN、文字列連結         | `joinTables`, `joinWithSeparator` |
+
+---
+
+### フィルタ・ソート系：Filter / Sort / Order / Select
+
+| 動詞       | ニュアンス                         | 典型的な用途                     | 例                              |
+| ---------- | ---------------------------------- | -------------------------------- | ------------------------------- |
+| **Filter** | フィルタする。条件で絞り込む       | 条件に合う要素の抽出             | `filterByStatus`, `filterActive` |
+| **Sort**   | 並べ替える                         | 昇順・降順のソート               | `sortByDate`, `sortByName`       |
+| **Order**  | 並べる。順序を付ける               | ソート（`Sort` とほぼ同義）      | `orderByPrice`, `orderById`      |
+| **Select** | 選択する。条件で選び出す           | クエリでの選択、UI の選択        | `selectItems`, `selectAll`       |
+
+---
+
 ### その他のよく使う動詞
 
 | 動詞       | 意味・用途                         | 例                              |
@@ -317,6 +392,12 @@ for (rowIndex = 0; rowIndex < rows; rowIndex++) {
 | **Invoke** | 呼び出す                           | `invoke`, `invokeCallback`      |
 | **Handle** | 処理する。イベントや例外           | `handleError`, `handleRequest`  |
 | **Process**| 処理する。一連の処理               | `processOrder`, `processQueue`  |
+| **Obtain** | 入手する。ややフォーマルな取得     | `obtainLock`, `obtainToken`     |
+| **Acquire**| 取得する。リソースの獲得           | `acquireResource`, `acquireLock`|
+| **Release**| 解放する。リソースの解放           | `releaseLock`, `releaseResource`|
+| **Cancel** | キャンセルする。取り消す           | `cancelOrder`, `cancelRequest`  |
+| **Refresh**| 更新する。再読み込み               | `refreshData`, `refreshCache`   |
+| **Synchronize** | 同期する。状態を揃える        | `synchronizeData`, `syncState`  |
 
 ---
 
